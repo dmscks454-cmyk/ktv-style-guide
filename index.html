@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KTV 기념 AI 애니메이션 — 그림체 가안 레퍼런스 보드</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="KTV 기념 AI 애니메이션 — 그림체 가안 5종 비교" />
+  <meta property="og:description" content="왓 이프 · 아케인 · 미첼/스파이더버스 · 극장판 2.5D 셀 애니 · 픽사 3D — 동일 방송국 장면 5종 슬라이더 비교" />
+  <meta property="og:image" content="https://dmscks454-cmyk.github.io/ktv-style-guide/images/style_A.jpg" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131823;
+      --surface-2: #1a2130;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f3f5f9;
+      --text-muted: #9aa5b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --onair: #ef4444;
+      --blue: #38bdf8;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      background:
+        radial-gradient(1200px 600px at 15% -10%, rgba(245, 158, 11, 0.10), transparent 60%),
+        radial-gradient(900px 500px at 85% 0%, rgba(56, 189, 248, 0.09), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .onair-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .onair-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--onair);
+      box-shadow: 0 0 10px var(--onair);
+      animation: pulse 1.6s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .meta-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    h1 {
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 780px;
+    }
+
+    .subtitle strong { color: var(--text); font-weight: 600; }
+
+    /* Mode Tabs */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .tab-group {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #111318;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28);
+    }
+
+    .tab-btn:not(.active):hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .hint-text {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Style Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 22px;
+    }
+
+    .style-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .style-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .style-card.featured {
+      border-color: rgba(245, 158, 11, 0.45);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.15);
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #080a0f;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .card-media:hover img {
+      transform: scale(1.03);
+    }
+
+    .media-badges {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+    }
+
+    .code-badge {
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: rgba(11, 14, 20, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .tag-badge {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+    }
+
+    .tag-gold {
+      background: rgba(245, 158, 11, 0.92);
+      color: #111318;
+    }
+
+    .tag-blue {
+      background: rgba(56, 189, 248, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+    }
+
+    .tag-soft {
+      background: rgba(11, 14, 20, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #e2e8f0;
+    }
+
+    .zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: rgba(11, 14, 20, 0.78);
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .card-title-block h2 {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 3px;
+    }
+
+    .card-ref {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: #d2dae6;
+    }
+
+    /* Rating Bars */
+    .metrics {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: 112px 1fr 34px;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    .metric-label { color: var(--text-muted); font-weight: 500; }
+
+    .metric-track {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .metric-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    }
+
+    .metric-fill.blue {
+      background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+    }
+
+    .metric-val {
+      text-align: right;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Pros & Cautions */
+    .points {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .point-pro { color: #cbd5e1; }
+    .point-pro strong { color: #86efac; }
+    .point-con { color: #9aa5b8; }
+    .point-con strong { color: #fca5a5; }
+
+    /* Actions Footer */
+    .card-actions {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ref-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-link, .btn-vote {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+    }
+
+    .btn-link {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+
+    .btn-link:hover {
+      background: rgba(255, 255, 255, 0.11);
+      color: #fff;
+    }
+
+    .btn-vote {
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+    }
+
+    .btn-vote.picked {
+      background: var(--accent);
+      color: #111318;
+      border-color: var(--accent);
+    }
+
+    /* Prompt Toggle */
+    details.prompt-box {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    details.prompt-box summary {
+      cursor: pointer;
+      color: #94a3b8;
+      font-weight: 600;
+      user-select: none;
+    }
+
+    .prompt-code {
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 8px;
+      background: #090c12;
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    /* Compare View */
+    .compare-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+
+    .compare-panel.active { display: block; }
+
+    .compare-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .compare-selects {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 9px 13px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .vs-pill {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+    }
+
+    .slider-stage {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #07090d;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .slider-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .slider-overlay {
+      position: absolute;
+      inset: 0;
+      width: 50%;
+      overflow: hidden;
+    }
+
+    .slider-overlay img {
+      width: 100%;
+      max-width: none;
+    }
+
+    .slider-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #fff;
+      box-shadow: 0 0 14px rgba(0, 0, 0, 0.8);
+      pointer-events: none;
+    }
+
+    .slider-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #111318;
+      font-weight: 900;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+      border: 2px solid #fff;
+      pointer-events: none;
+    }
+
+    .slider-label {
+      position: absolute;
+      top: 14px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(11, 14, 20, 0.82);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 13px;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .slider-label.left { left: 14px; }
+    .slider-label.right { right: 14px; }
+
+    .range-input {
+      width: 100%;
+      max-width: 960px;
+      display: block;
+      margin: 14px auto 0;
+      accent-color: var(--accent);
+      cursor: ew-resize;
+    }
+
+    /* Concept Panorama Section */
+    .section-card {
+      margin-top: 40px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .section-card h3 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .beat {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    .beat-time {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .beat h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .beat p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Feedback / Vote Box */
+    .vote-bar {
+      margin-top: 28px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.10), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .vote-bar h3 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .vote-form {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .vote-input {
+      background: rgba(11, 14, 20, 0.75);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 11px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #111318;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+    .picked-summary {
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: #fde68a;
+      font-weight: 600;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 11, 0.94);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: min(1150px, 95vw);
+      max-height: 80vh;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .lightbox-caption {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f8fafc;
+      text-align: center;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      gap: 10px;
+    }
+
+    .lb-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lb-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+    @media (max-width: 640px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .vote-form { grid-template-columns: 1fr; }
+      .slider-label { font-size: 11px; padding: 4px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-row">
+        <span class="onair-badge"><span class="onair-dot"></span>ON AIR · STYLE PITCH</span>
+        <span class="meta-pill">분량 1분 ~ 1분 30초</span>
+        <span class="meta-pill">5인 주인공 릴레이 파노라마</span>
+        <span class="meta-pill">다이나믹 액션 → 감동 피날레</span>
+      </div>
+      <h1>KTV 기념 AI 애니메이션 — 그림체 가안 5종 비교</h1>
+      <p class="subtitle">
+        <strong>동일한 방송국 현장 구도(50대 촬영감독·PD + ON AIR 주조 모니터)</strong>를 5가지 애니메이션 그림체로 나란히 비교한 사전 레퍼런스입니다.
+        그림체가 정해지면 실제 다섯 분의 과거·현재 사진으로 미드저니 인물 테스트를 바로 진행합니다.
+      </p>
+    </header>
+
+    <div class="toolbar">
+      <div class="tab-group" role="tablist">
+        <button class="tab-btn active" id="tab-grid" onclick="setMode('grid')">전체 5종 보기</button>
+        <button class="tab-btn" id="tab-compare" onclick="setMode('compare')">2개 안 슬라이더 비교</button>
+      </div>
+      <div class="hint-text">이미지를 클릭하면 크게 확대됩니다 · 선호하는 안에 "선택"을 눌러 의견을 복사할 수 있습니다</div>
+    </div>
+
+    <!-- Side-by-Side Slider Compare View -->
+    <section class="compare-panel" id="comparePanel">
+      <div class="compare-controls">
+        <div class="compare-selects">
+          <select id="leftSelect" onchange="updateCompare()"></select>
+          <span class="vs-pill">VS</span>
+          <select id="rightSelect" onchange="updateCompare()"></select>
+        </div>
+        <span class="hint-text">슬라이더를 좌우로 드래그해 같은 장면의 질감·표정 차이를 비교해 보세요</span>
+      </div>
+      <div class="slider-stage" id="sliderStage">
+        <img id="compareRightImg" src="" alt="오른쪽 스타일" />
+        <div class="slider-overlay" id="sliderOverlay">
+          <img id="compareLeftImg" src="" alt="왼쪽 스타일" />
+        </div>
+        <div class="slider-divider" id="sliderDivider"></div>
+        <div class="slider-handle" id="sliderHandle">⇆</div>
+        <div class="slider-label left" id="leftLabel"></div>
+        <div class="slider-label right" id="rightLabel"></div>
+      </div>
+      <input type="range" min="0" max="100" value="50" class="range-input" id="sliderRange" oninput="setSliderPos(this.value)" />
+    </section>
+
+    <!-- 5 Style Cards -->
+    <main class="cards-grid" id="cardsGrid"></main>
+
+    <!-- Story Structure Summary -->
+    <section class="section-card">
+      <h3>연출 컨셉 요약: 《30년의 온에어 — 5인의 시그널 릴레이》 (1분 15초~1분 30초)</h3>
+      <p class="section-sub">
+        PD · 촬영감독(2인) · 종편감독 · 주조감독 다섯 분이 하나의 방송을 완성하는 릴레이 액션으로 얽히며, 1990년대 입사 시절부터 2026년 현재까지 도합 162년의 세월을 파노라마로 담아냅니다.
+      </p>
+      <div class="timeline">
+        <div class="beat">
+          <span class="beat-time">0:00 ~ 0:12</span>
+          <h4>① 인트로: 90년대 첫 출근</h4>
+          <p>아날로그 베타캠·CRT 시절 젊은 5인이 각자의 장비를 쥐고 눈빛 교환 → PD의 “레디, 큐!”로 시작</p>
+        </div>
+        <div class="beat">
+          <span class="beat-time">0:12 ~ 0:32</span>
+          <h4>② 현장 액션: 촬영감독 듀오</h4>
+          <p>한겨울 눈밭·거친 취재 현장을 뚫고 카메라 짊어진 채 질주 (베타캠→4K, 흑발→은발 세월 전환)</p>
+        </div>
+        <div class="beat">
+          <span class="beat-time">0:32 ~ 0:44</span>
+          <h4>③ 지휘·기획: PD</h4>
+          <p>쏟아지는 편성표·큐시트 사이를 돌파하며 현장과 스튜디오를 연결, 편집실로 바통 패스</p>
+        </div>
+        <div class="beat">
+          <span class="beat-time">0:44 ~ 0:58</span>
+          <h4>④ 클라이맥스: 종편 → 주조</h4>
+          <p>종편감독의 쾌속 컷편집 직후, 주조정실 거대 모니터 월 앞에서 힘차게 “ON AIR” 스위치 점등!</p>
+        </div>
+        <div class="beat">
+          <span class="beat-time">0:58 ~ 1:25</span>
+          <h4>⑤ 감동 피날레: 인생 2막</h4>
+          <p>붉은 ON AIR 빛이 노을로 번지며 30년 전 젊은 5인과 지금의 5인이 KTV 앞에서 겹쳐지는 엔딩</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feedback Copy Box -->
+    <section class="vote-bar">
+      <h3>작가님 · PD님 피드백 빠르게 전달하기</h3>
+      <p class="section-sub" style="margin-bottom:0;">
+        위 카드에서 마음에 드는 그림체(복수 선택 가능)를 고르고 간단한 메모를 적으면 카카오톡에 바로 붙여넣을 수 있게 복사됩니다.
+      </p>
+      <div class="picked-summary" id="pickedSummary">선택된 가안: 아직 없음 (위 카드의 ‘선택’ 버튼을 눌러주세요)</div>
+      <div class="vote-form">
+        <input type="text" class="vote-input" id="memoInput" placeholder="예: A안이 제일 멋있고 닮을 것 같아요! D안 색감도 살짝 섞이면 좋겠어요" />
+        <button class="btn-primary" onclick="copyFeedback()">의견 복사하기</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+    <div class="lightbox-controls">
+      <button class="lb-btn" onclick="navLightbox(-1); event.stopPropagation();">← 이전 안</button>
+      <button class="lb-btn" onclick="navLightbox(1); event.stopPropagation();">다음 안 →</button>
+      <button class="lb-btn" onclick="closeLightbox(); event.stopPropagation();">닫기 (ESC)</button>
+    </div>
+  </div>
+
+  <script>
+    const STYLES = [
+      {
+        id: "A",
+        code: "A안",
+        badge: "추천 1순위 ⭐",
+        badgeClass: "tag-gold",
+        featured: true,
+        title: "마블 《왓 이프(What If...?)》 스타일",
+        refName: "시네마틱 2.5D 히어로 일러스트 · 레옌데커 브러시",
+        img: "images/style_A.jpg",
+        desc: "선명한 윤곽선과 날렵한 사선 붓터치, 과감한 황금 역광(림 라이트)으로 5인을 '30년간 KTV를 지켜온 방송 히어로즈'로 멋있게 담아내는 스타일입니다.",
+        scores: { likeness: 95, action: 96, emotion: 88 },
+        pro: "중년 실존 인물 얼굴을 늙어 보이게 과장하지 않으면서 가장 멋있고 닮게 히어로화하기 최적. 액션→황금 노을 감동 전환이 매끄러움.",
+        con: "명암 대비가 세므로 미드저니 인물 생성 시 피부톤이 지나치게 거칠어지지 않게 조명 톤을 균일하게 잡아야 함.",
+        links: [
+          { label: "원작 영상 보기", url: "https://www.youtube.com/results?search_query=Marvel+What+If+official+trailer" },
+          { label: "원작 이미지", url: "https://www.google.com/search?tbm=isch&q=Marvel+What+If+animated+series+art+style" }
+        ],
+        prompt: "in the exact art style of Marvel's What If...? animated series: stylized 2.5D cel-shaded illustration over 3D forms, J.C. Leyendecker inspired directional painterly brushwork, crisp clean linework, dramatic golden rim lighting, heroic cinematic proportions, rich vibrant colors."
+      },
+      {
+        id: "B",
+        code: "B안",
+        badge: "스튜디오 검증 · 고급감",
+        badgeClass: "tag-blue",
+        featured: false,
+        title: "넷플릭스 《아케인(Arcane)》 브라이트 톤",
+        refName: "포르티셰(Fortiche) 딥 페인터리 3D (밝은 조명 튜닝)",
+        img: "images/style_B.jpg",
+        desc: "입체 3D 조형 위에 거친 유화·과슈 붓터치와 하드 에지 음영을 얹은 하이엔드 회화풍. 원본의 어두운 톤을 밝고 따뜻한 방송국 조명으로 튜닝했습니다.",
+        scores: { likeness: 78, action: 88, emotion: 96 },
+        pro: "'이게 AI 영상이라고?' 반응이 나오는 압도적 예술성·밀도. 30년 세월의 무게감과 묵직한 감동 전달력 최상.",
+        con: "붓터치·음영이 강해 실존 중년 얼굴의 주름이 과장되거나 서구화될 위험 → 테스트 단계에서 얼굴 닮음 보정이 핵심.",
+        links: [
+          { label: "원작 영상 보기", url: "https://www.youtube.com/results?search_query=Arcane+Netflix+official+trailer" },
+          { label: "원작 이미지", url: "https://www.google.com/search?tbm=isch&q=Arcane+Fortiche+character+art+style" }
+        ],
+        prompt: "in the exact art style of Arcane, the Netflix animated series by Fortiche, adapted to bright uplifting cinematic daylight: hand-painted textures with visible graphic brushstrokes, clean sculpted shadow shapes, luminous warm highlights, 2D painted detail over 3D forms, warm hopeful palette, nothing dark or gritty."
+      },
+      {
+        id: "C",
+        code: "C안",
+        badge: "액션·재미 최강",
+        badgeClass: "tag-soft",
+        featured: false,
+        title: "《미첼 가족》 · 《스파이더버스》 라이트",
+        refName: "팝 그래픽 3D + 잉크 라인 & 하프톤 악센트",
+        img: "images/style_C.jpg",
+        desc: "생동감 있는 3D 캐릭터에 손그림 잉크 선, 미세한 하프톤 도트, 속도감 있는 빛 이펙트를 더한 초역동적 스타일입니다.",
+        scores: { likeness: 85, action: 98, emotion: 76 },
+        pro: "시원시원한 다이나믹 액션과 5인이 얽히는 파노라마·화면 분할, 90년대 VHS→2026년 4K 시대 전환 재미가 가장 뛰어남.",
+        con: "코믹스 효과나 색수차가 과하면 기념식 중장년 관객에게 어지러울 수 있어 깔끔한 '라이트 톤' 절제가 필수.",
+        links: [
+          { label: "원작 영상 보기", url: "https://www.youtube.com/results?search_query=The+Mitchells+vs+the+Machines+official+trailer" },
+          { label: "원작 이미지", url: "https://www.google.com/search?tbm=isch&q=The+Mitchells+vs+the+Machines+Spider-Verse+art+style" }
+        ],
+        prompt: "in the stylized 3D animated feature film style of The Mitchells vs. the Machines and Spider-Verse: expressive stylized 3D characters with subtle hand-painted brush overlays, subtle halftone lighting texture, crisp dynamic silhouettes, energetic cinematic colors, clean readable faces."
+      },
+      {
+        id: "D",
+        code: "D안",
+        badge: "감성·호불호 0%",
+        badgeClass: "tag-soft",
+        featured: false,
+        title: "극장판 2.5D 셀 애니메이션",
+        refName: "《더 퍼스트 슬램덩크》 사실적 인체 × 신카이 마코토 빛감성",
+        img: "images/style_D.jpg",
+        desc: "과장 없는 사실적 얼굴 비율의 깔끔한 선화와 따스한 햇살·빛망울로 90년대 청춘부터 현재까지의 세월을 서정적으로 그려냅니다.",
+        scores: { likeness: 76, action: 84, emotion: 97 },
+        pro: "소강당 전 연령대(20대 막내~60대 선배·임원)가 거부감 없이 가장 편하고 뭉클하게 받아들이는 한국 정서 최적화 톤.",
+        con: "2D 셀 애니화 과정에서 실존 인물 얼굴이 평면화돼 닮음이 약해질 수 있어, 인물 참조 강도를 높여 검증해야 함.",
+        links: [
+          { label: "원작 영상 보기", url: "https://www.youtube.com/results?search_query=The+First+Slam+Dunk+official+trailer" },
+          { label: "원작 이미지", url: "https://www.google.com/search?tbm=isch&q=The+First+Slam+Dunk+Makoto+Shinkai+lighting+anime" }
+        ],
+        prompt: "in the style of a high-budget modern theatrical 2.5D anime film like The First Slam Dunk blended with Makoto Shinkai cinematic lighting: crisp refined ink outlines, grounded realistic facial proportions, warm nostalgic sunlight and lens flare, detailed Korean broadcast studio atmosphere."
+      },
+      {
+        id: "E",
+        code: "E안",
+        badge: "친근함·대중성 보증",
+        badgeClass: "tag-soft",
+        featured: false,
+        title: "픽사 《인크레더블》 · 《업(Up)》 3D",
+        refName: "시네마틱 극장판 3D 캐릭터 애니메이션",
+        img: "images/style_E.jpg",
+        desc: "은발 머리카락·안경·현장 조끼 질감과 따뜻한 눈빛 표정이 살아있는 하이엔드 3D 스타일. 유쾌한 액션 뒤 영화 《업》 같은 눈물 엔딩에 강합니다.",
+        scores: { likeness: 92, action: 85, emotion: 94 },
+        pro: "5인의 외모 개성을 가장 친근하고 유쾌하게 구분짓기 쉬워, 상영 중 '어! ○○감독님이다!' 웃음과 박수가 바로 터지는 스타일.",
+        con: "자칫 흔한 'AI 디즈니 필터'처럼 보이지 않도록 영화적 조명과 리얼한 의상·스튜디오 질감을 유지해야 함.",
+        links: [
+          { label: "원작 영상 보기", url: "https://www.youtube.com/results?search_query=Pixar+The+Incredibles+2+official+trailer" },
+          { label: "원작 이미지", url: "https://www.google.com/search?tbm=isch&q=Pixar+Incredibles+Up+cinematic+3D+lighting" }
+        ],
+        prompt: "in the style of a theatrical Pixar 3D animated feature film like The Incredibles and Up: appealing stylized 3D character design with realistic fabric and hair texture, expressive warm eyes, dramatic cinematic studio lighting, rich subsurface skin scattering, high-end feature film render."
+      }
+    ];
+
+    const picked = new Set();
+    let currentLightboxIdx = 0;
+
+    function renderCards() {
+      const grid = document.getElementById("cardsGrid");
+      grid.innerHTML = STYLES.map((s, idx) => `
+        <article class="style-card ${s.featured ? "featured" : ""}">
+          <div class="card-media" onclick="openLightbox(${idx})">
+            <img src="${s.img}" alt="${s.code} ${s.title}" loading="eager" />
+            <div class="media-badges">
+              <span class="code-badge">${s.code}</span>
+              <span class="tag-badge ${s.badgeClass}">${s.badge}</span>
+            </div>
+            <span class="zoom-hint">클릭하여 확대</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title-block">
+              <h2>${s.title}</h2>
+              <div class="card-ref">${s.refName}</div>
+            </div>
+            <p class="card-desc">${s.desc}</p>
+            <div class="metrics">
+              <div class="metric-row">
+                <span class="metric-label">실존인물 닮음</span>
+                <div class="metric-track"><div class="metric-fill" style="width:${s.scores.likeness}%"></div></div>
+                <span class="metric-val">${(s.scores.likeness/20).toFixed(1)}</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-label">액션 쾌감</span>
+                <div class="metric-track"><div class="metric-fill blue" style="width:${s.scores.action}%"></div></div>
+                <span class="metric-val">${(s.scores.action/20).toFixed(1)}</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-label">감동 · 호감도</span>
+                <div class="metric-track"><div class="metric-fill" style="width:${s.scores.emotion}%"></div></div>
+                <span class="metric-val">${(s.scores.emotion/20).toFixed(1)}</span>
+              </div>
+            </div>
+            <div class="points">
+              <div class="point-pro"><strong>강점</strong> · ${s.pro}</div>
+              <div class="point-con"><strong>유의</strong> · ${s.con}</div>
+            </div>
+            <details class="prompt-box">
+              <summary>미드저니 스타일 머리말 보기</summary>
+              <div class="prompt-code">${s.prompt}</div>
+            </details>
+            <div class="card-actions">
+              <div class="ref-links">
+                ${s.links.map(l => `<a class="btn-link" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("")}
+              </div>
+              <button class="btn-vote ${picked.has(s.id) ? "picked" : ""}" id="vote-${s.id}" onclick="togglePick('${s.id}')">
+                ${picked.has(s.id) ? "✓ 선택됨" : "이 안 선택"}
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function initCompareSelects() {
+      const left = document.getElementById("leftSelect");
+      const right = document.getElementById("rightSelect");
+      const opts = STYLES.map(s => `<option value="${s.id}">${s.code} · ${s.title}</option>`).join("");
+      left.innerHTML = opts;
+      right.innerHTML = opts;
+      left.value = "A";
+      right.value = "B";
+      updateCompare();
+    }
+
+    function updateCompare() {
+      const l = STYLES.find(s => s.id === document.getElementById("leftSelect").value);
+      const r = STYLES.find(s => s.id === document.getElementById("rightSelect").value);
+      document.getElementById("compareLeftImg").src = l.img;
+      document.getElementById("compareRightImg").src = r.img;
+      document.getElementById("leftLabel").textContent = `${l.code} · ${l.title}`;
+      document.getElementById("rightLabel").textContent = `${r.code} · ${r.title}`;
+      syncOverlayImgWidth();
+    }
+
+    function syncOverlayImgWidth() {
+      const stage = document.getElementById("sliderStage");
+      const leftImg = document.getElementById("compareLeftImg");
+      if (stage && leftImg) {
+        leftImg.style.width = stage.clientWidth + "px";
+      }
+    }
+
+    function setSliderPos(val) {
+      const pct = Math.max(0, Math.min(100, Number(val)));
+      document.getElementById("sliderOverlay").style.width = pct + "%";
+      document.getElementById("sliderDivider").style.left = pct + "%";
+      document.getElementById("sliderHandle").style.left = pct + "%";
+      document.getElementById("sliderRange").value = pct;
+    }
+
+    // Pointer drag directly on compare stage
+    const stage = document.getElementById("sliderStage");
+    let dragging = false;
+    function updateFromClientX(clientX) {
+      const rect = stage.getBoundingClientRect();
+      const pct = ((clientX - rect.left) / rect.width) * 100;
+      setSliderPos(pct);
+    }
+    stage.addEventListener("pointerdown", e => { dragging = true; stage.setPointerCapture(e.pointerId); updateFromClientX(e.clientX); });
+    stage.addEventListener("pointermove", e => { if (dragging) updateFromClientX(e.clientX); });
+    stage.addEventListener("pointerup", () => { dragging = false; });
+    window.addEventListener("resize", syncOverlayImgWidth);
+
+    function setMode(mode) {
+      const isCompare = mode === "compare";
+      document.getElementById("comparePanel").classList.toggle("active", isCompare);
+      document.getElementById("tab-grid").classList.toggle("active", !isCompare);
+      document.getElementById("tab-compare").classList.toggle("active", isCompare);
+      if (isCompare) {
+        setTimeout(() => { syncOverlayImgWidth(); setSliderPos(50); }, 20);
+      }
+    }
+
+    function togglePick(id) {
+      if (picked.has(id)) picked.delete(id);
+      else picked.add(id);
+      const btn = document.getElementById(`vote-${id}`);
+      if (btn) {
+        btn.classList.toggle("picked", picked.has(id));
+        btn.textContent = picked.has(id) ? "✓ 선택됨" : "이 안 선택";
+      }
+      const names = STYLES.filter(s => picked.has(s.id)).map(s => `${s.code}(${s.title})`);
+      document.getElementById("pickedSummary").textContent =
+        names.length ? `선택된 가안: ${names.join(" / ")}` : "선택된 가안: 아직 없음 (위 카드의 ‘선택’ 버튼을 눌러주세요)";
+    }
+
+    function copyFeedback() {
+      const names = STYLES.filter(s => picked.has(s.id)).map(s => `${s.code}(${s.title})`);
+      const memo = document.getElementById("memoInput").value.trim();
+      const text = `[KTV 기념영상 그림체 의견]\n- 선호 가안: ${names.length ? names.join(", ") : "(미선택)"}${memo ? `\n- 메모: ${memo}` : ""}`;
+      navigator.clipboard.writeText(text).then(() => {
+        alert("의견이 복사되었습니다! 카카오톡에 그대로 붙여넣어 주세요.\n\n" + text);
+      }).catch(() => {
+        prompt("아래 내용을 복사해 전달해 주세요:", text);
+      });
+    }
+
+    function openLightbox(idx) {
+      currentLightboxIdx = idx;
+      const s = STYLES[idx];
+      document.getElementById("lightboxImg").src = s.img;
+      document.getElementById("lightboxCaption").textContent = `${s.code} — ${s.title} (${s.refName})`;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function navLightbox(delta) {
+      openLightbox((currentLightboxIdx + delta + STYLES.length) % STYLES.length);
+    }
+
+    function closeLightbox(e) {
+      if (!e || e.target.id === "lightbox") {
+        document.getElementById("lightbox").classList.remove("open");
+      }
+    }
+
+    document.addEventListener("keydown", e => {
+      if (!document.getElementById("lightbox").classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") navLightbox(-1);
+      if (e.key === "ArrowRight") navLightbox(1);
+    });
+
+    renderCards();
+    initCompareSelects();
+  </script>
+</body>
+</html>
